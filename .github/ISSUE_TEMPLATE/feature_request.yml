@@ -1,0 +1,22 @@
+name: Feature request
+description: Describe an environment difference that ShellDrift cannot explain yet.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened in your terminal and in the agent?
+      description: Give a small sanitized example with the OS, tools and agent involved. Omit private data.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What should ShellDrift observe or report?
+      description: Include a case where it should stay quiet.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you check this today?

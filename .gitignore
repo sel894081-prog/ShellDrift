@@ -1,0 +1,16 @@
+/bin/
+/shelldrift
+.DS_Store
+/dist/
+
+# Local planning and developer-specific settings
+/AGENTS.md
+/ROADMAP.md
+/PHASE-*.md
+/.claude/settings.local.json
+/.codex/hooks.json
+.env
+.env.*
+!.env.example
+__pycache__/
+/docs/LAUNCH.md

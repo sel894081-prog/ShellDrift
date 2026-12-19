@@ -1,0 +1,21 @@
+# Changelog
+
+## Unreleased · 0.5.0-rc.1
+
+This candidate has been built locally. No public release has been tagged.
+
+- Adopted the ShellDrift name, `shelldrift` command, private storage directory and `SHELLDRIFT_DISABLE_HOOKS` switch. Earlier prototype settings remain separate.
+- Added `check --brief` for a compact comparison with the same strict exit behavior as the detailed report.
+- Added a private POSIX installer, six local archives, SHA-256 verification and a controlled Node demonstration.
+- Added platform checks, concurrent probes, stricter reference validation and tests for privacy, permissions and simultaneous access.
+- Added experimental Linux builds and Windows Node file metadata checks. Native validation currently covers macOS on Apple silicon. See [validation notes](docs/TESTING.md).
+
+### Earlier development milestones
+
+| Local milestone | Change |
+| --- | --- |
+| 0.4 beta | Optional Claude Code and Codex reminders with preview, removal and status checks |
+| 0.3 beta | Command-runner comparisons in Claude Code and Codex CLI |
+| 0.2 | Project version requirements, findings and recheck suggestions |
+| 0.1 alpha | Private baselines, manual checks, explanations and JSON |
+| 0.0.1 | Controlled PATH selection and recovery experiment |

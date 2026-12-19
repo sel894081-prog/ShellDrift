@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="ShellDrift">
+  <rect width="120" height="120" rx="28" fill="#111728"/>
+  <g stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 32h10c19 0 27 56 46 56h9m-12-12 12 12-12 12" stroke="#b3a1ff"/>
+    <path d="M27 88h10c19 0 27-56 46-56h9" stroke="#111728" stroke-width="23"/>
+    <path d="M27 88h10c19 0 27-56 46-56h9M80 20l12 12-12 12" stroke="#bdfe68"/>
+  </g>
+</svg>

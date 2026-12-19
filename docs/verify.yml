@@ -1,0 +1,80 @@
+name: Verify ShellDrift
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, windows-2025, macos-15-intel, ubuntu-24.04-arm, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - name: Check formatting
+        shell: bash
+        run: |
+          files="$(gofmt -l cmd internal)"
+          if [ -n "$files" ]; then
+            printf '%s\n' "$files"
+            exit 1
+          fi
+      - run: go version
+      - run: go mod verify
+      - run: go vet ./...
+      - run: go test -count=1 ./...
+      - name: Race detector
+        if: matrix.os != 'windows-11-arm'
+        run: go test -race -count=1 ./...
+      - name: Compare two records
+        run: go test -run '^$' -bench BenchmarkStoredComparison -benchmem ./internal/snapshot
+      - name: Build local CLI
+        run: go build -trimpath -ldflags="-s -w" -o bin/ ./cmd/shelldrift
+      - name: Install zsh if missing
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v zsh; then
+            sudo apt-get update
+            sudo apt-get install -y zsh
+          fi
+      - name: Linux CLI and shell checks
+        if: runner.os == 'Linux'
+        run: python3 -I scripts/phase6/verify.py
+      - name: macOS CLI and shell checks
+        if: runner.os == 'macOS'
+        run: |
+          test -x "$(brew --prefix)/opt/git/bin/git" || brew install git
+          python3 -I scripts/phase6/verify.py bin/shelldrift --git-only
+      - name: Windows CLI and PowerShell checks
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -NonInteractive -File scripts/phase6/verify.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -Interactive -File scripts/phase6/verify.ps1
+
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - run: go mod download
+      - run: python3 -I scripts/release/package.py
+      - run: python3 -I scripts/release/verify.py --install

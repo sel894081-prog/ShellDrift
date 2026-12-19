@@ -1,0 +1,51 @@
+launcher,client,case,reference_pid,check_pid,result,exit_code,selected_readings,independent_observation
+Terminal.app,claude,natural,73272,73894,MATCH,0,python3 3.13.5 -> 3.13.5 PASS | pnpm not_on_path -> not_on_path INFO,Python 3.13.5 / pnpm absent
+Terminal.app,claude,equal,73061,73903,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Terminal.app,claude,old-node,73061,73907,DIFFERENCES,1,node 26.12.0 -> 20.20.2 ERROR,v20.20.2
+Terminal.app,claude,restored,73061,73911,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Terminal.app,claude,venv,73061,73915,INCOMPLETE,2,python 3.13.5 -> path_only UNKNOWN,True
+Terminal.app,claude,missing-pnpm,73061,73918,DIFFERENCES,1,pnpm 11.25.0 -> not_on_path ERROR,not found
+Terminal.app,claude,permission,73061,73920,INCOMPLETE,2,node 26.12.0 -> permission_denied UNKNOWN,non-executable
+Terminal.app,claude,subdir,73061,,PROJECT_MISMATCH,2,,
+Terminal.app,claude,other-project,,,REFERENCE_MISSING,2,,
+Terminal.app,claude,npm-run,73061,73936,INCOMPLETE,2,node 26.12.0 -> path_only UNKNOWN,v20.20.2
+Terminal.app,codex,natural,73272,74012,MATCH,0,python3 3.13.5 -> 3.13.5 PASS | pnpm not_on_path -> not_on_path INFO,Python 3.13.5 / pnpm absent
+Terminal.app,codex,equal,73061,74021,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Terminal.app,codex,old-node,73061,74025,DIFFERENCES,1,node 26.12.0 -> 20.20.2 ERROR,v20.20.2
+Terminal.app,codex,restored,73061,74029,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Terminal.app,codex,venv,73061,74033,INCOMPLETE,2,python 3.13.5 -> path_only UNKNOWN,True
+Terminal.app,codex,missing-pnpm,73061,74036,DIFFERENCES,1,pnpm 11.25.0 -> not_on_path ERROR,not found
+Terminal.app,codex,permission,73061,74038,INCOMPLETE,2,node 26.12.0 -> permission_denied UNKNOWN,non-executable
+Terminal.app,codex,subdir,73061,,PROJECT_MISMATCH,2,,
+Terminal.app,codex,other-project,,,REFERENCE_MISSING,2,,
+Terminal.app,codex,npm-run,73061,74054,INCOMPLETE,2,node 26.12.0 -> path_only UNKNOWN,v20.20.2
+Codex session,claude,natural,73272,73636,DIFFERENCES,0,python3 3.13.5 -> 3.15.2 INFO | pnpm not_on_path -> 11.25.0 INFO,
+Codex session,claude,equal,73061,73642,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Codex session,claude,old-node,73061,73646,DIFFERENCES,1,node 26.12.0 -> 20.20.2 ERROR,v20.20.2
+Codex session,claude,restored,73061,73650,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Codex session,claude,venv,73061,73654,INCOMPLETE,2,python 3.13.5 -> path_only UNKNOWN,True
+Codex session,claude,missing-pnpm,73061,73657,DIFFERENCES,1,pnpm 11.25.0 -> not_on_path ERROR,not found
+Codex session,claude,permission,73061,73659,INCOMPLETE,2,node 26.12.0 -> permission_denied UNKNOWN,non-executable
+Codex session,claude,subdir,73061,,PROJECT_MISMATCH,2,,
+Codex session,claude,other-project,,,REFERENCE_MISSING,2,,
+Codex session,claude,npm-run,73061,73675,INCOMPLETE,2,node 26.12.0 -> path_only UNKNOWN,v20.20.2
+Codex session,codex,natural,73272,73718,DIFFERENCES,0,python3 3.13.5 -> 3.15.2 INFO | pnpm not_on_path -> 11.25.0 INFO,
+Codex session,codex,equal,73061,73724,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Codex session,codex,old-node,73061,73728,DIFFERENCES,1,node 26.12.0 -> 20.20.2 ERROR,v20.20.2
+Codex session,codex,restored,73061,73732,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Codex session,codex,venv,73061,73736,INCOMPLETE,2,python 3.13.5 -> path_only UNKNOWN,True
+Codex session,codex,missing-pnpm,73061,73739,DIFFERENCES,1,pnpm 11.25.0 -> not_on_path ERROR,not found
+Codex session,codex,permission,73061,73741,INCOMPLETE,2,node 26.12.0 -> permission_denied UNKNOWN,non-executable
+Codex session,codex,subdir,73061,,PROJECT_MISMATCH,2,,
+Codex session,codex,other-project,,,REFERENCE_MISSING,2,,
+Codex session,codex,npm-run,73061,73757,INCOMPLETE,2,node 26.12.0 -> path_only UNKNOWN,v20.20.2
+Codex session,codex integrated,natural,73272,73777,DIFFERENCES,0,python3 3.13.5 -> 3.15.2 INFO | pnpm not_on_path -> 11.25.0 INFO,Python 3.15.2 / pnpm found
+Codex session,codex integrated,equal,73061,73786,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Codex session,codex integrated,old-node,73061,73790,DIFFERENCES,1,node 26.12.0 -> 20.20.2 ERROR,v20.20.2
+Codex session,codex integrated,restored,73061,73794,MATCH,0,node 26.12.0 -> 26.12.0 PASS,v26.12.0
+Codex session,codex integrated,venv,73061,73798,INCOMPLETE,2,python 3.13.5 -> path_only UNKNOWN,True
+Codex session,codex integrated,missing-pnpm,73061,73801,DIFFERENCES,1,pnpm 11.25.0 -> not_on_path ERROR,not found
+Codex session,codex integrated,permission,73061,73803,INCOMPLETE,2,node 26.12.0 -> permission_denied UNKNOWN,non-executable
+Codex session,codex integrated,subdir,73061,,PROJECT_MISMATCH,2,,
+Codex session,codex integrated,other-project,,,REFERENCE_MISSING,2,,
+Codex session,codex integrated,npm-run,73061,73819,INCOMPLETE,2,node 26.12.0 -> path_only UNKNOWN,v20.20.2
