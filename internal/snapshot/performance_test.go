@@ -80,4 +80,8 @@ func TestConcurrentReadAndRefresh(t *testing.T) {
 		}
 	}
 	wg.Wait()
+	last, err := s.Read()
+	if err != nil || !last.Time.Equal(ref.Time.Add(7*time.Millisecond)) {
+		t.Fatalf("last refresh was not persisted: %v", err)
+	}
 }

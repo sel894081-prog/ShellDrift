@@ -18,11 +18,11 @@ The [README demo](assets/demo.gif) uses two Homebrew Node installations and a si
 | Target | Evidence for the release candidate |
 | --- | --- |
 | macOS arm64 | Native tests on Apple silicon, installer, baseline, comparison, removal and shell checks |
-| macOS amd64 | Archive installed and tested under Rosetta on the same machine |
-| Linux amd64 and arm64 | Cross-builds, static checks and archive inspection |
-| Windows amd64 and arm64 | Cross-builds, static checks and archive inspection. Preview supports Node file metadata only. |
+| macOS amd64 | Archive tested through Rosetta. CI also runs on macOS Intel. |
+| Linux amd64 and arm64 | Cross-builds, archive inspection and CLI checks on Ubuntu runners |
+| Windows amd64 and arm64 | Cross-builds and archive inspection. CI checks project-local command rejection in PowerShell. Preview supports Node file metadata only. |
 
-The renamed CLI was tested with simulated hook events for two projects. The actual agent sessions predate the rename. Independent clean-machine installation, native Intel, Linux, Windows and WSL trials remain open.
+The renamed CLI was tested with simulated hook events for two projects. The actual agent sessions predate the rename. CI builds from source. Independent end-user walkthroughs and WSL testing remain open.
 
 ## Reproduce
 

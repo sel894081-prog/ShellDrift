@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: ShellDrift version and installation method
-      placeholder: 0.5.0-rc.1 from source
+      placeholder: 0.5.0-rc.2 from source
     validations:
       required: true
   - type: input

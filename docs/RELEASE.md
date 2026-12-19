@@ -1,6 +1,6 @@
 # Release preparation
 
-[Download v0.5.0-rc.1](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.1) or follow the steps below to rebuild the archives.
+[Download v0.5.0-rc.2](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.2) or follow the steps below to rebuild the archives.
 
 ## Build and inspect
 
@@ -15,7 +15,7 @@ python3 -I scripts/release/verify.py --install
 
 The builder derives the version from the CLI, disables cgo, trims source paths and uses fixed archive metadata. It refuses to replace an existing version directory. Preserve the previous output elsewhere before rebuilding. Compare checksums under the same toolchain and compression libraries. Never replace a public artifact under an existing tag.
 
-- `dist/v0.5.0-rc.1/` contains `SHA256SUMS` and six archives. Filenames include `darwin`, `linux` or `windows` and `arm64` or `amd64`. ZIP is used for Windows. Other archives are gzip-compressed tar files.
+- `dist/v0.5.0-rc.2/` contains `SHA256SUMS` and six archives. Filenames include `darwin`, `linux` or `windows` and `arm64` or `amd64`. ZIP is used for Windows. Other archives are gzip-compressed tar files.
 - Each archive contains the executable, [quickstart](../QUICKSTART.md), license and dependency notices. POSIX archives include the installer. No agent settings, test data, local references or source checkout are bundled.
 - The default verification reads archives without running the binaries. It checks the six hashes, paths, file types, permissions, documents, installer and binary headers. Use only trusted local builds with `--install`. This also exercises native archive installation and an offline source build, refusal to overwrite, the demo and removal in temporary home directories.
 - On the original Apple silicon test host, add `--rosetta --node` to `--install` to check both Mac builds with Homebrew Node 22–26 and `node@20`. This includes a strict error, explanation, recovery against the same reference and reference removal.

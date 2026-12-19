@@ -387,7 +387,18 @@ func (s Store) Save(r Record, refresh bool) error {
 		return closeErr
 	}
 	if refresh {
-		return os.Rename(tmp.Name(), s.file)
+		// Windows may deny replacement while a reader still has the old file open.
+		// Keep the original intact and recheck the target on each bounded retry.
+		for delay := time.Millisecond; ; delay *= 2 {
+			err = os.Rename(tmp.Name(), s.file)
+			if err == nil || delay > 128*time.Millisecond || !platform.RetryReplace(err) {
+				return err
+			}
+			time.Sleep(delay)
+			if err := private(s.file, false); err != nil {
+				return err
+			}
+		}
 	}
 	// A concurrent creator wins rather than losing its reference to a rename.
 	return os.Link(tmp.Name(), s.file)

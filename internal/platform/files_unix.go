@@ -23,3 +23,5 @@ func MakePrivateDir(path string) error { return os.MkdirAll(path, 0700) }
 func Private(_ string, info os.FileInfo) bool {
 	return info.Mode().Perm()&0077 == 0 && int(info.Sys().(*syscall.Stat_t).Uid) == os.Geteuid()
 }
+
+func RetryReplace(error) bool { return false }

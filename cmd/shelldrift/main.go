@@ -14,7 +14,7 @@ import (
 	"shelldrift.local/shelldrift/internal/snapshot"
 )
 
-const version = "0.5.0-rc.1"
+const version = "0.5.0-rc.2"
 const help = `ShellDrift — compare local command environments
 
   shelldrift baseline [--tool NAME] [--refresh | --remove]
