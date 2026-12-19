@@ -15,7 +15,7 @@ The [README demo](assets/demo.gif) uses two Homebrew Node installations and a si
 
 ## Platforms
 
-| Target | Evidence for the local candidate |
+| Target | Evidence for the release candidate |
 | --- | --- |
 | macOS arm64 | Native tests on Apple silicon, installer, baseline, comparison, removal and shell checks |
 | macOS amd64 | Archive installed and tested under Rosetta on the same machine |

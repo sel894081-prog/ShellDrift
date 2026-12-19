@@ -10,9 +10,34 @@ ShellDrift compares your working terminal with the command runner in Claude Code
 
 *Output excerpts from a [controlled run](scripts/release/demo.py) with two real Node installations on macOS. For measurements taken inside both agent CLIs, see the [test data](testdata/phase4-macos-arm64.csv).*
 
-**Local release candidate · MIT · No telemetry or ShellDrift account.** The CLI runs without an LLM. Your agent's own usage charges may still apply.
+**[v0.5.0-rc.1](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.1) · MIT · No telemetry or ShellDrift account.** The CLI runs without an LLM. Your agent's own usage charges may still apply.
 
-## Try it on macOS
+## Download ShellDrift without Go
+
+| Platform | ARM64 | x64 (AMD64) |
+| --- | --- | --- |
+| macOS | [Apple silicon](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_darwin_arm64.tar.gz) | [Intel](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_darwin_amd64.tar.gz) |
+| Linux · experimental | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_linux_arm64.tar.gz) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_linux_amd64.tar.gz) |
+| Windows · preview | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_windows_arm64.zip) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_windows_amd64.zip) |
+
+Choose the archive for your CPU. Compare its SHA-256 digest with [SHA256SUMS](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/SHA256SUMS) before extracting. See the [quickstart](https://github.com/sel894081-prog/ShellDrift/blob/v0.5.0-rc.1/QUICKSTART.md) for checksum commands and removal.
+
+**macOS and Linux** — Open a terminal in the extracted folder. Run the binary directly or install it in your home directory.
+
+```sh
+./shelldrift demo
+# Optional installation
+sh ./install.sh
+"$HOME/.local/opt/shelldrift/shelldrift" --version
+```
+
+**Windows** — Extract the ZIP and run `.\shelldrift.exe --version` in PowerShell from the extracted folder. The preview reads Node.js file metadata under Program Files. Hooks and the shell demo are unavailable on Windows.
+
+Native testing covers Apple silicon. The Intel Mac build ran through Rosetta. Linux and Windows builds have passed cross-compilation and archive checks only. These binaries have no publisher signature or macOS notarization. Local policies may block them.
+
+<details>
+<summary>Build from source with Go</summary>
+
 
 Start with Apple silicon. With Git and Go 1.23.0 or newer installed, clone the repository and review the installer before running it. The first build may fetch Go modules.
 
@@ -23,7 +48,9 @@ sh ./install.sh
 "$HOME/.local/opt/shelldrift/shelldrift" demo
 ```
 
-The demo creates temporary test programs and changes PATH only for the experiment. The installer refuses to overwrite an existing installation and leaves shell profiles and agent settings alone. Use the full path so both processes run the same executable even when their PATH differs. There is no public release or package-manager install for this project yet. For local test archives, follow the [archive guide](QUICKSTART.md).
+The demo creates temporary test programs and changes PATH only for the experiment. The installer refuses to overwrite an existing installation and leaves shell profiles and agent settings alone. Use the full path so both processes run the same executable even when their PATH differs.
+
+</details>
 
 **Upgrading from an earlier prototype?** Remove any project hooks with the original executable before switching. ShellDrift uses separate settings and reference storage. Capture a fresh baseline and review new hooks in the client.
 

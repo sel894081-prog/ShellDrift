@@ -1,6 +1,6 @@
 # Release preparation
 
-**Local candidate v0.5.0-rc.1.** No public tag, release, package or announcement exists for this checkout. The owner decides the destination and timing before anything is published.
+[Download v0.5.0-rc.1](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.1) or follow the steps below to rebuild the archives.
 
 ## Build and inspect
 
