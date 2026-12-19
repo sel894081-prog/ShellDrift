@@ -1,16 +1,22 @@
 ![ShellDrift — Same command. Different Node. Terminal 26.12.0 and agent 20.20.2](docs/assets/banner.png)
 
+[![Pre-release v0.5.0-rc.1](docs/assets/badge-release.svg)](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.1)
+[![MIT license](docs/assets/badge-license.svg)](LICENSE)
+[![Tested on macOS arm64](docs/assets/badge-platform.svg)](docs/TESTING.md#platforms)
+
 # ShellDrift
 
-Your tests pass in the terminal. Codex runs them in the same repository and gets a Node version error. **Which `node` did each process find?**
+**Tests pass in your terminal but fail in Claude Code or Codex?** ShellDrift shows which executable each environment finds, what changed in PATH and whether the selected version meets your project's requirements.
 
-ShellDrift compares your working terminal with the command runner in Claude Code or Codex. In this example, the project requires Node `>=22 <27`. An older installation comes first on the runner's PATH. Selecting the terminal's Node and checking again clears the mismatch.
+**[Download without Go](#download-shelldrift-without-go)** · [Compare a project](#compare-a-project) · [Troubleshooting](#troubleshooting) · [Ask a question](https://github.com/sel894081-prog/ShellDrift/discussions/categories/q-a)
+
+## Same project, different Node.js
+
+The project requires Node `>=22 <27`. Your terminal finds Node 26. The agent finds Node 20 first. Run `explain node` to see which PATH entry wins, then repeat the check after selecting the intended runtime.
 
 ![A strict check finds Node 20.20.2 instead of 26.12.0. Explain shows the earlier PATH entry. Restoring PATH gives MATCH.](docs/assets/demo.gif)
 
-*Output excerpts from a [controlled run](scripts/release/demo.py) with two real Node installations on macOS. For measurements taken inside both agent CLIs, see the [test data](testdata/phase4-macos-arm64.csv).*
-
-**[v0.5.0-rc.1](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.1) · MIT · No telemetry or ShellDrift account.** The CLI runs without an LLM. Your agent's own usage charges may still apply.
+*This [controlled demo](scripts/release/demo.py) uses two real Node installations on macOS. See [what changed in actual Claude Code and Codex sessions](docs/TESTING.md#agent-comparisons).*
 
 ## Download ShellDrift without Go
 
@@ -20,9 +26,9 @@ ShellDrift compares your working terminal with the command runner in Claude Code
 | Linux · experimental | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_linux_arm64.tar.gz) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_linux_amd64.tar.gz) |
 | Windows · preview | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_windows_arm64.zip) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_windows_amd64.zip) |
 
-Choose the archive for your CPU. Compare its SHA-256 digest with [SHA256SUMS](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/SHA256SUMS) before extracting. See the [quickstart](https://github.com/sel894081-prog/ShellDrift/blob/v0.5.0-rc.1/QUICKSTART.md) for checksum commands and removal.
+Choose the archive for your CPU. The CLI runs locally without Go, an LLM, telemetry or a ShellDrift account. Your agent's own usage charges may still apply. Compare its SHA-256 digest with [SHA256SUMS](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/SHA256SUMS) before extracting. See the [quickstart](https://github.com/sel894081-prog/ShellDrift/blob/v0.5.0-rc.1/QUICKSTART.md) for checksum commands and removal.
 
-**macOS and Linux** — Open a terminal in the extracted folder. Run the binary directly or install it in your home directory.
+**macOS and Linux** — Open a terminal in the extracted folder. Try the demo with temporary programs. Install once to use the full paths in the project walkthrough. The installer leaves your PATH, shell profiles and agent settings unchanged.
 
 ```sh
 ./shelldrift demo
@@ -38,8 +44,7 @@ Native testing covers Apple silicon. The Intel Mac build ran through Rosetta. Li
 <details>
 <summary>Build from source with Go</summary>
 
-
-Start with Apple silicon. With Git and Go 1.23.0 or newer installed, clone the repository and review the installer before running it. The first build may fetch Go modules.
+With Git and Go 1.23.0 or newer installed, clone the repository and review the installer before running it. The first build may fetch Go modules.
 
 ```sh
 git clone https://github.com/sel894081-prog/ShellDrift.git
@@ -48,13 +53,13 @@ sh ./install.sh
 "$HOME/.local/opt/shelldrift/shelldrift" demo
 ```
 
-The demo creates temporary test programs and changes PATH only for the experiment. The installer refuses to overwrite an existing installation and leaves shell profiles and agent settings alone. Use the full path so both processes run the same executable even when their PATH differs.
-
 </details>
 
 **Upgrading from an earlier prototype?** Remove any project hooks with the original executable before switching. ShellDrift uses separate settings and reference storage. Capture a fresh baseline and review new hooks in the client.
 
 ## Compare a project
+
+These commands assume a macOS or Linux installation. Use the same absolute path in both environments, even if their PATH differs.
 
 **1. Save the working environment.** In your own terminal, enter the directory where the command succeeds. For a Node problem, start with one tool.
 
@@ -162,5 +167,11 @@ Empty reminder files and settings directories may remain. Review any other proje
 rm "$HOME/.local/opt/shelldrift/shelldrift"
 rmdir "$HOME/.local/opt/shelldrift"
 ```
+
+## Get help or share a result
+
+- [Start a discussion](https://github.com/sel894081-prog/ShellDrift/discussions/new?category=general) about a command that behaved differently. Which tool did each side find? Did the original test pass after the change?
+- [Report a bug](https://github.com/sel894081-prog/ShellDrift/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/sel894081-prog/ShellDrift/issues/new?template=feature_request.yml). Share only sanitized excerpts. Remove private paths, names and secrets.
+- [Report a security concern privately](https://github.com/sel894081-prog/ShellDrift/security/advisories/new).
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE) · [Dependency notices](THIRD_PARTY_NOTICES.txt)

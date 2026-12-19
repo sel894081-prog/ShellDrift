@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="22" role="img" aria-label="tested macOS arm64">
+  <title>tested macOS arm64</title>
+  <rect width="150" height="22" rx="5" fill="#171e34"/>
+  <path fill="#bdfe68" d="M52 0h93q5 0 5 5v12q0 5-5 5h-93Z"/>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="26.0" y="15" fill="#ffffff">tested</text>
+    <text x="101.0" y="15" fill="#121728" font-weight="bold">macOS arm64</text>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Get help with ShellDrift
+    url: https://github.com/sel894081-prog/ShellDrift/discussions/categories/q-a
+    about: Ask about installation, a command runner or a comparison result.
+  - name: Report a security concern privately
+    url: https://github.com/sel894081-prog/ShellDrift/security/advisories/new
+    about: Send sensitive information directly to the maintainers.
