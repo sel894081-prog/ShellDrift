@@ -22,7 +22,7 @@ go test -count=1 ./...
 go test -race -count=1 ./...
 ```
 
-Formatting should print no filenames. Run the race detector where supported. On Windows build `bin/shelldrift.exe` and use `--version` instead of the POSIX demo. See the [verification workflow template](docs/verify.yml) for OS-specific scripts and the [release guide](docs/RELEASE.md) for archive checks.
+Formatting should print no filenames. Run the race detector where supported. On Windows build `bin/shelldrift.exe` and use `--version` instead of the POSIX demo. See the [verification workflow](.github/workflows/verify.yml) for OS-specific scripts and the [release guide](docs/RELEASE.md) for archive checks.
 
 ## Make a focused change
 

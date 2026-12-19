@@ -1,0 +1,5 @@
+# Keep Go formatting and executable shell scripts identical on Windows and POSIX.
+*.go text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf

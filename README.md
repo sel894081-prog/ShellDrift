@@ -170,7 +170,7 @@ rmdir "$HOME/.local/opt/shelldrift"
 
 ## Get help or share a result
 
-- [Start a discussion](https://github.com/sel894081-prog/ShellDrift/discussions/new?category=general) about a command that behaved differently. Which tool did each side find? Did the original test pass after the change?
+- [Share your results](https://github.com/sel894081-prog/ShellDrift/discussions/1) about a command that behaved differently. Which tool did each side find? Did the original test pass after the change?
 - [Report a bug](https://github.com/sel894081-prog/ShellDrift/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/sel894081-prog/ShellDrift/issues/new?template=feature_request.yml). Share only sanitized excerpts. Remove private paths, names and secrets.
 - [Report a security concern privately](https://github.com/sel894081-prog/ShellDrift/security/advisories/new).
 

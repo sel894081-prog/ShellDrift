@@ -34,4 +34,4 @@ python3 -I scripts/phase5/smoke.py
 python3 -I scripts/phase6/verify.py
 ```
 
-The [CI workflow template](verify.yml) defines the per-platform checks. It is currently inactive. A maintainer with workflow permissions can move it to `.github/workflows/verify.yml` to enable GitHub Actions.
+The [CI workflow](../.github/workflows/verify.yml) runs for pushes and pull requests. See [GitHub Actions](https://github.com/sel894081-prog/ShellDrift/actions/workflows/verify.yml) for results by platform and commit.
