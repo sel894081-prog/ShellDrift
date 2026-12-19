@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0-rc.2 · Pre-release
+## [0.5.0-rc.2](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.2) · Pre-release
 
 - Retry a Windows reference refresh when a concurrent reader temporarily prevents replacement. Retries wait up to 255 ms in total and recheck the target before each attempt.
 - Confirm that the last successful refresh is readable after concurrent access.

@@ -1,6 +1,7 @@
 ![ShellDrift — Same command. Different Node. Terminal 26.12.0 and agent 20.20.2](docs/assets/banner.png)
 
-[![Pre-release v0.5.0-rc.1](docs/assets/badge-release.svg)](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.1)
+[![Pre-release v0.5.0-rc.2](docs/assets/badge-release.svg)](https://github.com/sel894081-prog/ShellDrift/releases/tag/v0.5.0-rc.2)
+[![Verify ShellDrift](https://github.com/sel894081-prog/ShellDrift/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/sel894081-prog/ShellDrift/actions/workflows/verify.yml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
 [![Tested on macOS arm64](docs/assets/badge-platform.svg)](docs/TESTING.md#platforms)
 
@@ -22,11 +23,11 @@ The project requires Node `>=22 <27`. Your terminal finds Node 26. The agent fin
 
 | Platform | ARM64 | x64 (AMD64) |
 | --- | --- | --- |
-| macOS | [Apple silicon](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_darwin_arm64.tar.gz) | [Intel](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_darwin_amd64.tar.gz) |
-| Linux · experimental | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_linux_arm64.tar.gz) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_linux_amd64.tar.gz) |
-| Windows · preview | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_windows_arm64.zip) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/shelldrift_v0.5.0-rc.1_windows_amd64.zip) |
+| macOS | [Apple silicon](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/shelldrift_v0.5.0-rc.2_darwin_arm64.tar.gz) | [Intel](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/shelldrift_v0.5.0-rc.2_darwin_amd64.tar.gz) |
+| Linux · experimental | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/shelldrift_v0.5.0-rc.2_linux_arm64.tar.gz) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/shelldrift_v0.5.0-rc.2_linux_amd64.tar.gz) |
+| Windows · preview | [ARM64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/shelldrift_v0.5.0-rc.2_windows_arm64.zip) | [x64](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/shelldrift_v0.5.0-rc.2_windows_amd64.zip) |
 
-Choose the archive for your CPU. The CLI runs locally without Go, an LLM, telemetry or a ShellDrift account. Your agent's own usage charges may still apply. Compare its SHA-256 digest with [SHA256SUMS](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.1/SHA256SUMS) before extracting. See the [quickstart](https://github.com/sel894081-prog/ShellDrift/blob/v0.5.0-rc.1/QUICKSTART.md) for checksum commands and removal.
+Choose the archive for your CPU. The CLI runs locally without Go, an LLM, telemetry or a ShellDrift account. Your agent's own usage charges may still apply. Compare its SHA-256 digest with [SHA256SUMS](https://github.com/sel894081-prog/ShellDrift/releases/download/v0.5.0-rc.2/SHA256SUMS) before extracting. See the [quickstart](https://github.com/sel894081-prog/ShellDrift/blob/v0.5.0-rc.2/QUICKSTART.md) for checksum commands and removal.
 
 **macOS and Linux** — Open a terminal in the extracted folder. Try the demo with temporary programs. Install once to use the full paths in the project walkthrough. The installer leaves your PATH, shell profiles and agent settings unchanged.
 
@@ -39,7 +40,7 @@ sh ./install.sh
 
 **Windows** — Extract the ZIP and run `.\shelldrift.exe --version` in PowerShell from the extracted folder. The preview reads Node.js file metadata under Program Files. Hooks and the shell demo are unavailable on Windows.
 
-Native testing covers Apple silicon. The Intel Mac build ran through Rosetta. Linux and Windows builds have passed cross-compilation and archive checks only. These binaries have no publisher signature or macOS notarization. Local policies may block them.
+GitHub Actions checks both architectures on macOS, Ubuntu and Windows. The Windows checks cover a limited preview. See [test coverage](docs/TESTING.md#platforms). These binaries have no publisher signature or macOS notarization. Local policies may block them.
 
 <details>
 <summary>Build from source with Go</summary>
@@ -111,7 +112,7 @@ In a [real macOS test](docs/TESTING.md#agent-comparisons), both CLIs found Pytho
 - The CLI checks executable selection on the inherited PATH. It can run recognized Node, Python and Git binaries with fixed version arguments. It skips untrusted project executables and unknown launchers. Shell functions, aliases and changes made inside a later command may be invisible.
 - A `*` marks installed npm or pnpm package metadata. ShellDrift does not launch package managers or activate Corepack. A wrapper could select a different version at runtime.
 - Supported project inputs include `.nvmrc`, `.node-version`, `.python-version`, `.tool-versions`, `package.json` engines and packageManager, and `pyproject.toml` requires-python. The parser handles a subset of stable numeric ranges. Unsupported expressions stay unknown.
-- **Platform evidence** covers macOS on Apple silicon. The Intel build ran through Rosetta. Native Intel, Linux, Windows and WSL remain unverified. The Windows preview reads Node file metadata (`†`) under Program Files. It has no shell demo or hook installation. See [platform results](docs/TESTING.md#platforms).
+- **Platform evidence** includes automated checks on macOS, Ubuntu and Windows. Independent installation trials and WSL remain open. The Windows preview reads Node file metadata (`†`) under Program Files. It has no shell demo or hook installation. See [platform results](docs/TESTING.md#platforms).
 
 ## Troubleshooting
 
